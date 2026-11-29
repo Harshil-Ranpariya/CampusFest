@@ -1,4 +1,4 @@
-﻿let currentStudent = null;
+let currentStudent = null;
 let allStudentRegistrations = [];
 let activeFilter = 'all';
 let pendingCancelId = null;
@@ -53,84 +53,59 @@ function checkStudentAuth() {
   return student;
 }
 
+function getStudentRegistrations(allRegs, student) {
+  const email = (student.email || '').trim().toLowerCase();
+  const enrollmentNo = (student.enrollmentNo || '').trim().toLowerCase();
+
+  return allRegs.filter(r => {
+    const regEmail = (r.studentEmail || '').trim().toLowerCase();
+    if (email && regEmail) {
+      return regEmail === email;
+    }
+    const regEnroll = (r.enrollmentNo || '').trim().toLowerCase();
+    return Boolean(enrollmentNo && regEnroll && regEnroll === enrollmentNo);
+  });
+}
+
+function getAllEvents() {
+  const evtRaw = localStorage.getItem('campusfest_events');
+  try {
+    const parsed = evtRaw ? JSON.parse(evtRaw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function findMatchedEvent(reg, allEvents) {
+  return allEvents.find(e => e.id === reg.eventId || (reg.eventName && e.name === reg.eventName));
+}
+
+function isRegistrationCompleted(reg, matchedEvt) {
+  const status = (reg.status || '').trim().toLowerCase();
+  if (status === 'completed') return true;
+  const dateStr = (matchedEvt && matchedEvt.date) || reg.date;
+  if (!dateStr) return false;
+  const parsed = Date.parse(dateStr);
+  if (Number.isNaN(parsed)) return false;
+
+  const todayStart = new Date();
+  todayStart.setHours(0, 0, 0, 0);
+  return parsed < todayStart.getTime();
+}
+
 function loadRegistrations() {
   const regRaw = localStorage.getItem('campusfest_registrations');
-  let regs = regRaw ? JSON.parse(regRaw) : [];
-
-  allStudentRegistrations = regs.filter(r => 
-    (r.studentEmail && r.studentEmail.toLowerCase() === currentStudent.email.toLowerCase()) ||
-    (r.enrollmentNo && r.enrollmentNo === currentStudent.enrollmentNo)
-  );
-
-  if (allStudentRegistrations.length === 0) {
-    const defaultData = [
-      {
-        id: 'reg-demo-1',
-        eventId: 'evt-1',
-        eventName: 'Annual Tech Symposium',
-        studentName: currentStudent.name,
-        studentEmail: currentStudent.email,
-        enrollmentNo: currentStudent.enrollmentNo,
-        department: 'Computer Science',
-        date: 'February 17, 2027',
-        time: '10:00 AM - 04:00 PM',
-        venue: 'Main Auditorium',
-        registeredOn: 'Feb 01, 2027',
-        status: 'Confirmed'
-      },
-      {
-        id: 'reg-demo-2',
-        eventId: 'evt-2',
-        eventName: 'Global Culture Fest',
-        studentName: currentStudent.name,
-        studentEmail: currentStudent.email,
-        enrollmentNo: currentStudent.enrollmentNo,
-        department: 'Computer Science',
-        date: 'February 18, 2027',
-        time: '12:00 PM - 08:00 PM',
-        venue: 'Campus Quad',
-        registeredOn: 'Feb 02, 2027',
-        status: 'Confirmed'
-      },
-      {
-        id: 'reg-demo-3',
-        eventId: 'evt-3',
-        eventName: 'Resume Building Workshop',
-        studentName: currentStudent.name,
-        studentEmail: currentStudent.email,
-        enrollmentNo: currentStudent.enrollmentNo,
-        department: 'Computer Science',
-        date: 'February 19, 2027',
-        time: '02:00 PM - 05:00 PM',
-        venue: 'Career Center, Room 204',
-        registeredOn: 'Feb 03, 2027',
-        status: 'Confirmed'
-      }
-    ];
-
-    regs.push(...defaultData);
-    localStorage.setItem('campusfest_registrations', JSON.stringify(regs));
-    allStudentRegistrations = defaultData;
-  } else {
-    let changed = false;
-    const dateMap = {
-      'evt-1': 'February 17, 2027',
-      'evt-2': 'February 18, 2027',
-      'evt-3': 'February 19, 2027',
-      'evt-4': 'February 17, 2027',
-      'evt-5': 'February 18, 2027',
-      'evt-6': 'February 19, 2027'
-    };
-    allStudentRegistrations.forEach(r => {
-      if (dateMap[r.eventId] && r.date !== dateMap[r.eventId]) {
-        r.date = dateMap[r.eventId];
-        changed = true;
-      }
-    });
-    if (changed) {
-      localStorage.setItem('campusfest_registrations', JSON.stringify(regs));
-    }
+  let regs = [];
+  try {
+    const parsed = regRaw ? JSON.parse(regRaw) : [];
+    regs = Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    regs = [];
   }
+
+  allStudentRegistrations = getStudentRegistrations(regs, currentStudent)
+    .filter(r => (r.status || '').trim().toLowerCase() !== 'cancelled');
 
   renderRegistrationsTable();
 }
@@ -146,7 +121,13 @@ function setupFilterDropdown() {
 
       activeFilter = item.getAttribute('data-filter') || 'all';
       if (labelEl) {
-        labelEl.textContent = activeFilter === 'all' ? 'Filter' : activeFilter;
+        if (activeFilter === 'upcoming') {
+          labelEl.textContent = 'Upcoming Events';
+        } else if (activeFilter === 'completed') {
+          labelEl.textContent = 'Completed Events';
+        } else {
+          labelEl.textContent = 'Filter';
+        }
       }
       renderRegistrationsTable();
     });
@@ -157,16 +138,46 @@ function renderRegistrationsTable() {
   const tbody = document.getElementById('registrationsTableBody');
   if (!tbody) return;
 
-  const filtered = allStudentRegistrations.filter(r => {
-    if (activeFilter === 'all') return true;
-    return r.status && r.status.toLowerCase() === activeFilter.toLowerCase();
-  });
+  const allEvents = getAllEvents();
+
+  if (allStudentRegistrations.length === 0) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="4" class="reg-empty-state">
+          <i class="bi bi-calendar-x" style="font-size: 2rem; color: #64748b;"></i>
+          <p class="mt-2 mb-1 fw-semibold text-dark">You haven't registered for any events yet.</p>
+          <a href="events.html" class="reg-empty-link">Browse Events</a>
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  const filtered = allStudentRegistrations
+    .filter(r => {
+      if (activeFilter === 'all') return true;
+      const completed = isRegistrationCompleted(r, findMatchedEvent(r, allEvents));
+      if (activeFilter === 'completed') return completed;
+      if (activeFilter === 'upcoming') return !completed;
+      return r.status && r.status.toLowerCase() === activeFilter.toLowerCase();
+    })
+    .slice()
+    .sort((a, b) => {
+      const evtA = findMatchedEvent(a, allEvents);
+      const evtB = findMatchedEvent(b, allEvents);
+      const timeA = Date.parse((evtA && evtA.date) || a.date || '');
+      const timeB = Date.parse((evtB && evtB.date) || b.date || '');
+      if (Number.isNaN(timeA) && Number.isNaN(timeB)) return 0;
+      if (Number.isNaN(timeA)) return 1;
+      if (Number.isNaN(timeB)) return -1;
+      return timeA - timeB;
+    });
 
   if (filtered.length === 0) {
     tbody.innerHTML = `
       <tr>
-        <td colspan="5" class="text-center py-5 text-muted">
-          <i class="bi bi-inbox" style="font-size: 2rem;"></i>
+        <td colspan="4" class="reg-empty-state">
+          <i class="bi bi-inbox" style="font-size: 2rem; color: #64748b;"></i>
           <p class="mt-2 mb-0">No event registrations found for this filter.</p>
         </td>
       </tr>
@@ -175,20 +186,27 @@ function renderRegistrationsTable() {
   }
 
   tbody.innerHTML = filtered.map(r => {
+    const matchedEvt = findMatchedEvent(r, allEvents);
+    const eventName = r.eventName || (matchedEvt && matchedEvt.name) || 'Campus Event';
+    const eventDate = r.date || (matchedEvt && matchedEvt.date) || 'TBA';
+    const eventTime = r.time || (matchedEvt && matchedEvt.time) || 'All Day';
+    const eventVenue = r.venue || (matchedEvt && matchedEvt.venue) || 'Campus Venue';
+    const registeredOn = r.registeredOn || 'Recently';
+
     return `
       <tr>
         <td class="event-cell-name">
-          <span class="fw-semibold text-dark">${escapeHtml(r.eventName)}</span>
+          <span>${escapeHtml(eventName)}</span>
         </td>
         <td class="date-time-cell">
-          <div class="date-text"><i class="bi bi-calendar3 me-1 text-muted"></i>${escapeHtml(r.date || 'TBA')}</div>
-          <div class="time-text text-muted small"><i class="bi bi-clock me-1"></i>${escapeHtml(r.time || 'All Day')}</div>
+          <div class="date-text"><i class="bi bi-calendar3"></i><span>${escapeHtml(eventDate)}</span></div>
+          <div class="time-text"><i class="bi bi-clock"></i><span>${escapeHtml(eventTime)}</span></div>
         </td>
         <td>
-          <span>${escapeHtml(r.venue || 'Campus Venue')}</span>
+          <span>${escapeHtml(eventVenue)}</span>
         </td>
         <td>
-          <span>${escapeHtml(r.registeredOn || 'Recently')}</span>
+          <span>${escapeHtml(registeredOn)}</span>
         </td>
       </tr>
     `;

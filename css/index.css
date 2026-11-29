@@ -58,7 +58,7 @@ body {
 .brand-text {
   font-weight: 800;
   font-size: 1.35rem;
-  color: #0f172a;
+  color: #006948;
   letter-spacing: -0.5px;
   line-height: 1;
 }
@@ -478,14 +478,14 @@ body {
 
 /* Footer */
 .site-footer {
-  background-color: #e9eef8;
+  background-color: #DCE9FF;
   border-top: 1px solid #dbeafe;
 }
 
 .footer-brand {
   font-weight: 700;
   font-size: 1.15rem;
-  color: #0f172a;
+  color: #006948;
 }
 
 .footer-tagline {

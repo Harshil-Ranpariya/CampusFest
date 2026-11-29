@@ -1,0 +1,404 @@
+/* Shared Client-Side Header Styles (Reference Image 2 Layout for All Client-Side Pages) */
+
+:root {
+  --student-header-bg: #ffffff;
+  --student-header-border: #e5e7eb;
+  --student-brand-green: #006948;
+  --student-nav-inactive: #475569;
+  --student-nav-active: #006948;
+  --student-avatar-bg: #d3e4fe;
+  --student-avatar-border: #bfcec9;
+  --student-avatar-color: #334155;
+}
+
+.site-header {
+  height: 68px;
+  min-height: 68px;
+  background-color: var(--student-header-bg) !important;
+  border-bottom: 1px solid var(--student-header-border) !important;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  display: flex;
+  align-items: center;
+  box-shadow: none !important;
+}
+
+.site-header .navbar {
+  width: 100%;
+  padding: 0;
+  height: 100%;
+}
+
+.site-header .container,
+.site-header .header-container {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding-left: 36px !important;
+  padding-right: 36px !important;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-header .header-logo,
+.site-header .navbar-brand {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  color: var(--student-brand-green) !important;
+  text-decoration: none !important;
+  letter-spacing: -0.4px !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease;
+}
+
+.site-header .header-logo:hover,
+.site-header .navbar-brand:hover {
+  opacity: 0.9;
+  color: var(--student-brand-green) !important;
+}
+
+.header-nav-links {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0 auto 0 52px !important;
+  padding: 0 !important;
+  gap: 30px;
+}
+
+.header-nav-links .nav-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.header-nav-links .nav-link {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14.5px !important;
+  font-weight: 500 !important;
+  color: var(--student-nav-inactive) !important;
+  text-decoration: none !important;
+  padding: 5px 0 !important;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.4 !important;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.header-nav-links .nav-link:hover {
+  color: var(--student-brand-green) !important;
+}
+
+.header-nav-links .nav-link.active {
+  color: var(--student-nav-active) !important;
+  font-weight: 600 !important;
+}
+
+.header-nav-links .nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0 !important;
+  left: 0;
+  right: 0;
+  height: 2px !important;
+  background-color: var(--student-nav-active) !important;
+  border-radius: 0;
+}
+
+.header-right-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* Events Page Header Search Bar */
+.header-search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 240px;
+  height: 36px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 9999px;
+  padding: 0 14px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.header-search-wrapper:focus-within {
+  border-color: var(--student-brand-green);
+  box-shadow: 0 0 0 3px rgba(0, 105, 72, 0.12);
+}
+
+.header-search-icon {
+  font-size: 14px;
+  color: #64748b;
+  margin-right: 8px;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.header-search-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13.5px;
+  color: #1e293b;
+  line-height: 1.4;
+  padding: 0;
+}
+
+.header-search-input::placeholder {
+  color: #64748b;
+  opacity: 1;
+}
+
+.header-profile-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.header-profile-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  outline: none;
+  text-decoration: none;
+}
+
+.header-profile-btn:focus-visible {
+  outline: 2px solid var(--student-brand-green);
+  outline-offset: 2px;
+}
+
+.header-profile-dropdown {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+/* Profile Dropdown */
+.student-profile-menu {
+  display: none;
+  position: absolute !important;
+  top: 100% !important;
+  right: 0 !important;
+  left: auto !important;
+  min-width: 185px !important;
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.04) !important;
+  padding: 6px !important;
+  margin: 8px 0 0 0 !important;
+  list-style: none !important;
+  z-index: 1060 !important;
+  transform: none !important;
+}
+
+.student-profile-menu.show,
+.header-profile-dropdown .dropdown-menu.show {
+  display: block !important;
+}
+
+.profile-dropdown-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 9px 14px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #334155 !important;
+  border-radius: 6px !important;
+  text-decoration: none !important;
+  border: none !important;
+  background: transparent !important;
+  width: 100% !important;
+  text-align: left !important;
+  transition: all 0.15s ease !important;
+  cursor: pointer !important;
+}
+
+.profile-dropdown-item i {
+  font-size: 16px !important;
+  line-height: 1 !important;
+}
+
+.profile-dropdown-item:hover,
+.profile-dropdown-item:focus {
+  background-color: #f1f5f9 !important;
+  color: var(--student-brand-green) !important;
+}
+
+.profile-dropdown-item.logout-item {
+  color: #dc2626 !important;
+}
+
+.profile-dropdown-item.logout-item:hover,
+.profile-dropdown-item.logout-item:focus {
+  background-color: #fef2f2 !important;
+  color: #b91c1c !important;
+}
+
+.profile-dropdown-item.logout-item i {
+  color: #dc2626 !important;
+}
+
+.profile-dropdown-item.logout-item:hover i,
+.profile-dropdown-item.logout-item:focus i {
+  color: #b91c1c !important;
+}
+
+.site-header .user-avatar-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--student-avatar-bg) !important;
+  color: var(--student-avatar-color) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  border: 1px solid var(--student-avatar-border) !important;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+.site-header .user-avatar-circle:hover {
+  background-color: #c2d9fd !important;
+  transform: translateY(-1px);
+}
+
+/* Desktop (992px+) */
+@media (min-width: 992px) {
+  .site-header {
+    height: 68px !important;
+  }
+
+  .site-header .navbar-collapse {
+    display: flex !important;
+    align-items: center !important;
+    height: 100% !important;
+  }
+
+  .header-nav-links {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    margin: 0 auto 0 52px !important;
+    gap: 30px !important;
+    list-style: none !important;
+    padding: 0 !important;
+    height: auto !important;
+  }
+
+  .header-nav-links .nav-link {
+    line-height: 1.4 !important;
+    padding: 5px 0 !important;
+    font-size: 14.5px !important;
+  }
+
+  .header-nav-links .nav-link.active::after {
+    bottom: 0 !important;
+    height: 2px !important;
+  }
+}
+
+/* Tablet & Mobile (< 992px) */
+@media (max-width: 991.98px) {
+  .site-header {
+    height: auto;
+    min-height: 64px;
+    padding: 10px 0;
+  }
+
+  .site-header .container,
+  .site-header .header-container {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    flex-wrap: wrap;
+  }
+
+  .site-header .navbar-collapse {
+    padding-top: 14px;
+    padding-bottom: 10px;
+    border-top: 1px solid var(--student-header-border);
+    margin-top: 10px;
+    background-color: #ffffff;
+    width: 100%;
+  }
+
+  .header-nav-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px !important;
+    width: 100%;
+    margin: 0 0 12px 0 !important;
+    list-style: none;
+    padding: 0;
+  }
+
+  .header-nav-links .nav-item {
+    width: 100%;
+  }
+
+  .header-nav-links .nav-link {
+    width: 100%;
+    padding: 9px 12px !important;
+    border-radius: 8px;
+    font-size: 15px !important;
+  }
+
+  .header-nav-links .nav-link:hover {
+    background-color: #f1f5f9;
+  }
+
+  .header-nav-links .nav-link.active {
+    color: var(--student-nav-active) !important;
+    font-weight: 600 !important;
+    background-color: rgba(0, 105, 72, 0.08);
+  }
+
+  .header-nav-links .nav-link.active::after {
+    left: 12px;
+    right: auto;
+    width: 32px;
+    bottom: 4px !important;
+    height: 2px !important;
+    background-color: var(--student-nav-active) !important;
+  }
+
+  .header-right-group {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .header-search-wrapper {
+    width: 100%;
+  }
+}

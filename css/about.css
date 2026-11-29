@@ -363,7 +363,7 @@ body {
   margin-bottom: 0;
 }
 .how-it-works-card {
-  background: #ffffff;
+  background: #EFF4FF;
   border: 1px solid var(--border-color);
   border-radius: var(--card-radius);
   padding: 3rem 2rem 3.25rem;
@@ -426,7 +426,7 @@ body {
 .footer-brand {
   font-weight: 700;
   font-size: 1.15rem;
-  color: #0f172a;
+  color: #006948;
 }
 
 .footer-tagline {

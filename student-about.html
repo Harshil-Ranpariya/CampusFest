@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -14,6 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="css/student-about.css">
+  <link rel="stylesheet" href="css/student-header.css">
 </head>
 <body>
 
@@ -52,7 +53,7 @@
         </div>
 
         <div class="collapse navbar-collapse" id="studentNavCollapse">
-          <ul class="navbar-nav header-nav-links mx-auto">
+          <ul class="navbar-nav header-nav-links">
             <li class="nav-item">
               <a class="nav-link" href="student-dashboard.html">Home</a>
             </li>
@@ -60,13 +61,13 @@
               <a class="nav-link" href="events.html">Events</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="my-registration.html">My Registration</a>
+              <a class="nav-link" href="my-registration.html">My Registrations</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link active" href="student-about.html">About</a>
+              <a class="nav-link active" href="student-about.html" aria-current="page">About</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="notifications.html">Notification</a>
+              <a class="nav-link" href="notifications.html">Notifications</a>
             </li>
           </ul>
 
@@ -100,95 +101,93 @@
   </header>
 
   <!-- Main Content -->
-  <main class="student-about-main py-5">
-    <div class="container">
-      
-      <div class="about-hero-card mb-5">
-        <div class="row align-items-center g-4">
-          <div class="col-lg-7">
-            <h1 class="about-hero-title">Celebrating Student Life &amp; Culture</h1>
-            <p class="about-hero-desc">
-              CampusFest is the premier annual gathering that transforms our university grounds into a vibrant hub of art, technology, and community. We believe in providing a platform where every student can shine, connect, and create lasting memories.
-            </p>
-            <div class="pt-2">
-              <a href="events.html" class="btn btn-primary-custom px-4 py-2">Get Involved</a>
-            </div>
-          </div>
-          <div class="col-lg-5">
-            <div class="about-hero-media">
-              <img src="assets/images/culture-fest.svg" alt="Student Festival and Culture" class="img-fluid rounded-4 shadow-sm">
-            </div>
-          </div>
-        </div>
-      </div>
+  <main class="student-about-main">
+    <div class="student-about-container">
 
-<div class="row g-4 text-center">
-        
-        <div class="col-6 col-lg-3">
-          <div class="stat-highlight-box">
-            <div class="stat-icon-wrapper">
-              <i class="bi bi-people-fill text-success"></i>
-            </div>
-            <div class="stat-big-num">5,000+</div>
-            <div class="stat-sub-text">Attendees Annually</div>
+      <section class="about-hero-grid" aria-label="About CampusFest">
+        <div class="about-hero-card">
+          <h1 class="about-hero-title">Celebrating Student Life &amp; Culture</h1>
+          <p class="about-hero-desc">
+            CampusFest is the premier annual gathering that transforms our university grounds into a vibrant hub of art, technology, and community. We believe in providing a platform where every student can shine, connect, and create lasting memories.
+          </p>
+          <div>
+            <a href="events.html" class="btn btn-get-involved">Get Involved</a>
           </div>
         </div>
-        
-        <div class="col-6 col-lg-3">
-          <div class="stat-highlight-box">
-            <div class="stat-icon-wrapper">
-              <i class="bi bi-bank2 text-success"></i>
-            </div>
-            <div class="stat-big-num">120+</div>
-            <div class="stat-sub-text">Live Events &amp; Panels</div>
-          </div>
+
+        <div class="about-hero-media">
+          <img src="assets/images/culture-fest.jpg" alt="Students celebrating at CampusFest">
         </div>
-        
-        <div class="col-6 col-lg-3">
-          <div class="stat-highlight-box">
-            <div class="stat-icon-wrapper">
-              <i class="bi bi-briefcase-fill text-success"></i>
-            </div>
-            <div class="stat-big-num">45</div>
-            <div class="stat-sub-text">Partner Organizations</div>
+      </section>
+
+      <section class="about-stats-grid" aria-label="CampusFest Statistics">
+        <div class="stat-highlight-box">
+          <div class="stat-icon-wrapper">
+            <i class="bi bi-people-fill" aria-hidden="true"></i>
           </div>
+          <div class="stat-big-num">5,000+</div>
+          <div class="stat-sub-text">Attendees Annually</div>
         </div>
-        
-        <div class="col-6 col-lg-3">
-          <div class="stat-highlight-box">
-            <div class="stat-icon-wrapper">
-              <i class="bi bi-hand-thumbs-up-fill text-success"></i>
-            </div>
-            <div class="stat-big-num">300+</div>
-            <div class="stat-sub-text">Student Volunteers</div>
+
+        <div class="stat-highlight-box">
+          <div class="stat-icon-wrapper">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10h18"></path>
+              <path d="M5 10l7-6 7 6"></path>
+              <path d="M12 4v16"></path>
+              <path d="M6 10v10"></path>
+              <path d="M18 10v10"></path>
+              <path d="M4 20h16"></path>
+              <path d="M9 20v-5a3 3 0 0 1 6 0v5"></path>
+            </svg>
           </div>
+          <div class="stat-big-num">120+</div>
+          <div class="stat-sub-text">Live Events &amp; Panels</div>
         </div>
-      </div>
+
+        <div class="stat-highlight-box">
+          <div class="stat-icon-wrapper">
+            <i class="bi bi-buildings" aria-hidden="true"></i>
+          </div>
+          <div class="stat-big-num">45</div>
+          <div class="stat-sub-text">Partner Organizations</div>
+        </div>
+
+        <div class="stat-highlight-box">
+          <div class="stat-icon-wrapper">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 12.2c-2.6-2-4.8-3.8-4.8-6A2.9 2.9 0 0 1 10.1 3.3c1 0 1.6.5 1.9 1.1.3-.6.9-1.1 1.9-1.1A2.9 2.9 0 0 1 16.8 6.2c0 2.2-2.2 4-4.8 6z"/>
+              <path d="M4 13.5h2.5v6H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1zm4.2 1.1l3.6 1c.7.2 1.2.8 1.2 1.5h2.7c.7 0 1.4.4 1.8 1l1.2 1.7-5.8 1.9c-.6.2-1.2.2-1.8 0l-3.9-1.3v-5.8h1z"/>
+            </svg>
+          </div>
+          <div class="stat-big-num">300+</div>
+          <div class="stat-sub-text">Student Volunteers</div>
+        </div>
+      </section>
     </div>
   </main>
 
   <!-- Footer -->
-<footer class="site-footer mt-auto">
-    <div class="container py-4">
-      <div class="row align-items-center gy-3">
-        <div class="col-md-6 text-center text-md-start">
-          <span class="footer-brand">CampusFest</span>
-          <p class="footer-tagline text-muted small mt-1 mb-0">Â© 2026 CampusFest. All Rights Reserved.</p>
-        </div>
-        <div class="col-md-6">
-          <ul class="footer-nav list-inline text-center text-md-end mb-0">
-            <li class="list-inline-item"><a href="student-about.html">Contact Us</a></li>
-            <li class="list-inline-item"><a href="events.html">College Portal</a></li>
-            <li class="list-inline-item"><a href="student-about.html">Privacy Policy</a></li>
-            <li class="list-inline-item"><a href="student-about.html">Terms of Service</a></li>
-          </ul>
-        </div>
+  <footer class="site-footer mt-auto">
+    <div class="footer-container">
+      <div class="footer-left">
+        <span class="footer-brand">CampusFest</span>
       </div>
+      <div class="footer-center">
+        <p class="footer-tagline mb-0">&copy; 2024 CampusFest Student Portal</p>
+      </div>
+      <nav class="footer-links-row" aria-label="Footer Navigation">
+        <a href="student-about.html">Privacy Policy</a>
+        <a href="student-about.html">Terms of Service</a>
+        <a href="student-about.html">Contact Us</a>
+        <a href="notifications.html">Help Center</a>
+      </nav>
     </div>
   </footer>
 
   <!-- Scripts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/student-header.js"></script>
   <script src="js/student-about.js"></script>
 </body>
 </html>

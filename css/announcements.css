@@ -1,4 +1,4 @@
-﻿/* Variables */
+/* Variables */
 :root {
   --primary-green: #006b4f;
   --active-green: #00865f;
@@ -796,43 +796,4 @@ body {
   .ann-item-title {
     font-size: 20px;
   }
-}
-
-/* Footer */
-.site-footer {
-  background-color: #ffffff;
-  border-top: 1px solid var(--card-border, #c2d0c5);
-  margin-top: auto;
-}
-
-.footer-brand {
-  font-weight: 800;
-  font-size: 1.15rem;
-  color: #102238;
-}
-
-.footer-tagline {
-  color: #64748b;
-  font-size: 0.85rem;
-}
-
-.footer-nav {
-  margin: 0;
-  padding: 0;
-}
-
-.footer-nav .list-inline-item {
-  margin: 0 10px;
-}
-
-.footer-nav a {
-  color: #414f49;
-  text-decoration: none;
-  font-size: 0.875rem;
-  font-weight: 500;
-  transition: color 0.15s ease;
-}
-
-.footer-nav a:hover {
-  color: var(--primary-green, #006b4f);
 }

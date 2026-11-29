@@ -1,20 +1,22 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Faculty Profile - Admin Panel</title>
-  
+
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  
+
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+
   <link rel="stylesheet" href="css/faculty-profile.css">
 </head>
+
 <body>
   <!-- Mobile Topbar -->
   <header class="admin-topbar d-lg-none sticky-top bg-white border-bottom shadow-sm">
@@ -25,16 +27,20 @@
         </div>
         <span class="fs-6 fw-bold text-nowrap">Admin <span class="brand-accent">Panel</span></span>
       </a>
-      <button class="btn btn-admin-menu-toggle flex-shrink-0 p-2 d-flex align-items-center justify-content-center" type="button" data-bs-toggle="offcanvas" data-bs-target="#facultySidebar" aria-controls="facultySidebar" aria-label="Toggle Navigation">
+      <button class="btn btn-admin-menu-toggle flex-shrink-0 p-2 d-flex align-items-center justify-content-center"
+        type="button" data-bs-toggle="offcanvas" data-bs-target="#facultySidebar" aria-controls="facultySidebar"
+        aria-label="Toggle Navigation">
         <i class="bi bi-list fs-4"></i>
       </button>
     </div>
   </header>
-  <div class="offcanvas offcanvas-top admin-top-menu d-lg-none" tabindex="-1" id="facultySidebar" aria-labelledby="facultyMenuTitle" data-bs-backdrop="true" data-bs-scroll="false">
+  <div class="offcanvas offcanvas-top admin-top-menu d-lg-none" tabindex="-1" id="facultySidebar"
+    aria-labelledby="facultyMenuTitle" data-bs-backdrop="true" data-bs-scroll="false">
     <div class="container-fluid px-3 px-md-4 py-3">
       <div class="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom">
         <div class="d-flex align-items-center gap-2">
-          <a href="faculty-profile.html" class="admin-icon-box text-decoration-none active-avatar" title="Faculty Profile">
+          <a href="faculty-profile.html" class="admin-icon-box text-decoration-none active-avatar"
+            title="Faculty Profile">
             <i class="bi bi-person"></i>
           </a>
           <div>
@@ -91,16 +97,20 @@
         </div>
       </div>
       <div class="d-flex flex-wrap align-items-center justify-content-between pt-3 border-top gap-2">
-        <a href="add-edit-event.html" class="btn btn-primary-custom d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3">
+        <a href="add-edit-event.html"
+          class="btn btn-primary-custom d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3">
           <i class="bi bi-plus-lg"></i>
           <span>Create New Event</span>
         </a>
         <div class="d-flex align-items-center gap-2">
-          <a href="faculty-profile.html" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 active">
+          <a href="faculty-profile.html"
+            class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 active">
             <i class="bi bi-gear"></i>
             <span>Settings</span>
           </a>
-          <button type="button" class="btn btn-outline-danger btn-sm d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 faculty-logout-btn" id="facultyLogoutBtnMobile">
+          <button type="button"
+            class="btn btn-outline-danger btn-sm d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 faculty-logout-btn"
+            id="facultyLogoutBtnMobile">
             <i class="bi bi-box-arrow-right"></i>
             <span>Logout</span>
           </button>
@@ -161,13 +171,15 @@
         <hr class="sidebar-divider">
         <ul class="sidebar-footer-nav">
           <li class="nav-item">
-            <a class="nav-link sidebar-action-link active" href="faculty-profile.html">
+            <a class="nav-link sidebar-action-link " href="faculty-profile.html">
               <i class="bi bi-gear"></i>
               <span>Settings</span>
             </a>
           </li>
           <li class="nav-item">
-            <button type="button" class="nav-link sidebar-action-link text-danger border-0 bg-transparent w-100 text-start faculty-logout-btn" id="facultyLogoutBtn">
+            <button type="button"
+              class="nav-link sidebar-action-link text-danger border-0 bg-transparent w-100 text-start faculty-logout-btn"
+              id="facultyLogoutBtn">
               <i class="bi bi-box-arrow-right"></i>
               <span>Logout</span>
             </button>
@@ -176,37 +188,38 @@
       </div>
     </aside>
 
-  <!-- Main Content -->
+    <!-- Main Content -->
     <main class="main-content">
       <div class="container-fluid px-lg-5 py-4">
-        
+
         <div class="page-top-header mb-4">
           <h1 class="page-main-heading">Faculty Profile</h1>
           <p class="page-sub-desc text-muted mb-0">Manage your personal information and academic credentials.</p>
         </div>
 
-<div id="facultyProfileAlert" class="alert alert-success d-none mb-4" role="alert"></div>
+        <div id="facultyProfileAlert" class="alert alert-success d-none mb-4" role="alert"></div>
 
-<div class="faculty-profile-card">
+        <div class="faculty-profile-card">
           <form id="facultyProfileForm" novalidate>
             <div class="row g-4">
-              
+
               <div class="col-md-6">
                 <label for="facultyFullName" class="form-label">Full Name</label>
                 <input type="text" class="form-control" id="facultyFullName" placeholder="Dr. Sarah Jenkins" required>
               </div>
 
-<div class="col-md-6">
+              <div class="col-md-6">
                 <label for="facultyIdInput" class="form-label">Faculty ID</label>
                 <input type="text" class="form-control" id="facultyIdInput" placeholder="FAC-2023-894" required>
               </div>
 
-<div class="col-12">
+              <div class="col-12">
                 <label for="facultyEmailInput" class="form-label">Email Address</label>
-                <input type="email" class="form-control" id="facultyEmailInput" placeholder="s.jenkins@marwadieducation.edu.in" required readonly>
+                <input type="email" class="form-control" id="facultyEmailInput"
+                  placeholder="s.jenkins@marwadieducation.edu.in" required readonly>
               </div>
 
-<div class="col-md-6">
+              <div class="col-md-6">
                 <label for="facultyDeptSelect" class="form-label">Department</label>
                 <select class="form-select" id="facultyDeptSelect" required>
                   <option value="Computer Science">Computer Science</option>
@@ -218,13 +231,14 @@
                 </select>
               </div>
 
-<div class="col-md-6">
+              <div class="col-md-6">
                 <label for="facultyDesignationInput" class="form-label">Designation</label>
-                <input type="text" class="form-control" id="facultyDesignationInput" placeholder="Associate Professor" required>
+                <input type="text" class="form-control" id="facultyDesignationInput" placeholder="Associate Professor"
+                  required>
               </div>
             </div>
 
-<div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+            <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
               <a href="faculty-dashboard.html" class="btn btn-outline-secondary px-4">Cancel</a>
               <button type="submit" class="btn btn-primary-custom px-4">
                 <i class="bi bi-floppy me-1"></i> Save Changes
@@ -233,31 +247,12 @@
           </form>
         </div>
       </div>
-
-  <!-- Footer -->
-      <footer class="site-footer">
-        <div class="container-fluid px-4 py-4">
-          <div class="row align-items-center gy-3">
-            <div class="col-md-6 text-center text-md-start">
-              <span class="footer-brand">CampusFest</span>
-              <p class="footer-tagline text-muted small mt-1 mb-0">Â© 2026 CampusFest. All Rights Reserved.</p>
-            </div>
-            <div class="col-md-6">
-              <ul class="footer-nav list-inline text-center text-md-end mb-0">
-                <li class="list-inline-item"><a href="about.html">Contact Us</a></li>
-                <li class="list-inline-item"><a href="events.html">College Portal</a></li>
-                <li class="list-inline-item"><a href="about.html">Privacy Policy</a></li>
-                <li class="list-inline-item"><a href="about.html">Terms of Service</a></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </footer>
     </main>
   </div>
 
   <!-- Scripts -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/faculty-profile.js"></script>
 </body>
+
 </html>

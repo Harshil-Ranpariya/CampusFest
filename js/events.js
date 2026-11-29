@@ -137,8 +137,8 @@ document.addEventListener('DOMContentLoaded', () => {
   setupProfileDropdown();
   setupLogout();
   currentStudent = checkStudentAuth();
-  loadEventsData();
   setupFiltersAndSearch();
+  loadEventsData();
   loadNotificationBadge();
 });
 
@@ -185,53 +185,14 @@ function loadEventsData() {
   const raw = localStorage.getItem('campusfest_events');
   if (raw) {
     try {
-      allEvents = JSON.parse(raw);
+      const parsed = JSON.parse(raw);
+      allEvents = Array.isArray(parsed) ? parsed : referenceEvents;
     } catch (e) {
       allEvents = referenceEvents;
     }
   } else {
     allEvents = referenceEvents;
     localStorage.setItem('campusfest_events', JSON.stringify(referenceEvents));
-  }
-
-  let updated = false;
-  const dateMap = {
-    'evt-1': { date: 'February 17, 2027', deadline: 'February 15, 2027' },
-    'evt-2': { date: 'February 18, 2027', deadline: 'February 16, 2027' },
-    'evt-3': { date: 'February 19, 2027', deadline: 'February 17, 2027' },
-    'evt-4': { date: 'February 17, 2027', deadline: 'February 15, 2027' },
-    'evt-5': { date: 'February 18, 2027', deadline: 'February 16, 2027' },
-    'evt-6': { date: 'February 19, 2027', deadline: 'February 17, 2027' }
-  };
-
-  if (!allEvents || allEvents.length < 6 || allEvents.some(e => e.date && !e.date.includes('2027'))) {
-    allEvents.forEach(evt => {
-      if (dateMap[evt.id]) {
-        evt.date = dateMap[evt.id].date;
-        evt.deadline = dateMap[evt.id].deadline;
-        updated = true;
-      }
-    });
-    if (!allEvents || allEvents.length < 6) {
-      allEvents = referenceEvents;
-      updated = true;
-    }
-  }
-
-  allEvents.forEach(evt => {
-    if (dateMap[evt.id] && (evt.date !== dateMap[evt.id].date || evt.deadline !== dateMap[evt.id].deadline)) {
-      evt.date = dateMap[evt.id].date;
-      evt.deadline = dateMap[evt.id].deadline;
-      updated = true;
-    }
-    if (evt.id === 'evt-1' && evt.name === 'Annual Tech Symposium 2024') {
-      evt.name = 'Annual Tech Symposium';
-      updated = true;
-    }
-  });
-
-  if (updated) {
-    localStorage.setItem('campusfest_events', JSON.stringify(allEvents));
   }
 
   renderEvents();
@@ -253,7 +214,6 @@ function setupFiltersAndSearch() {
   }
 
   const searchInput = document.getElementById('eventSearchInput');
-  const headerSearchInput = document.getElementById('headerSearchInput');
 
   // URL Search
   try {
@@ -262,29 +222,39 @@ function setupFiltersAndSearch() {
     if (queryParam) {
       searchQuery = queryParam.trim().toLowerCase();
       if (searchInput) searchInput.value = queryParam;
-      if (headerSearchInput) headerSearchInput.value = queryParam;
     }
   } catch (err) { }
 
   if (searchInput) {
     searchInput.addEventListener('input', (e) => {
       searchQuery = e.target.value.trim().toLowerCase();
-      if (headerSearchInput && headerSearchInput.value !== e.target.value) {
-        headerSearchInput.value = e.target.value;
-      }
       renderEvents();
     });
+  }
+}
+
+function isStudentEligibleEvent(evt) {
+  const status = (evt.status || '').trim().toLowerCase();
+  return !['pending', 'draft', 'rejected', 'cancelled'].includes(status);
+}
+
+function getSeatAvailability(evt) {
+  const maxCap = typeof evt.maxParticipants === 'number' ? evt.maxParticipants : 200;
+  if (evt.seatsLeft === 'Unlimited' || maxCap >= 9999) {
+    return { isUnlimited: true, seatsLeft: Infinity, maxCap, isAlmostFull: false };
   }
 
-  if (headerSearchInput) {
-    headerSearchInput.addEventListener('input', (e) => {
-      searchQuery = e.target.value.trim().toLowerCase();
-      if (searchInput && searchInput.value !== e.target.value) {
-        searchInput.value = e.target.value;
-      }
-      renderEvents();
-    });
+  let seatsLeft;
+  if (typeof evt.seatsLeft === 'number') {
+    seatsLeft = Math.max(0, evt.seatsLeft);
+  } else if (typeof evt.registrationsCount === 'number') {
+    seatsLeft = Math.max(0, maxCap - evt.registrationsCount);
+  } else {
+    seatsLeft = Math.max(0, maxCap);
   }
+
+  const isAlmostFull = evt.status === 'Almost Full' || seatsLeft <= 5;
+  return { isUnlimited: false, seatsLeft, maxCap, isAlmostFull };
 }
 
 function renderEvents() {
@@ -300,22 +270,20 @@ function renderEvents() {
   );
 
   const filtered = allEvents.filter(evt => {
+    if (!isStudentEligibleEvent(evt)) return false;
     const matchesCategory = selectedCategory === 'all' ||
       (evt.category && evt.category.toLowerCase() === selectedCategory.toLowerCase());
     const matchesSearch = !searchQuery ||
-      (evt.name && evt.name.toLowerCase().includes(searchQuery)) ||
-      (evt.description && evt.description.toLowerCase().includes(searchQuery)) ||
-      (evt.venue && evt.venue.toLowerCase().includes(searchQuery)) ||
-      (evt.category && evt.category.toLowerCase().includes(searchQuery));
+      (evt.name && evt.name.toLowerCase().includes(searchQuery));
 
     return matchesCategory && matchesSearch;
   });
 
   if (filtered.length === 0) {
     container.innerHTML = `
-      <div style="grid-column: 1 / -1; text-align: center; padding: 48px 20px; background: #ffffff; border-radius: 8px; border: 1px solid #c5d2c8;">
+      <div style="grid-column: 1 / -1; text-align: center; padding: 48px 20px; background: #ffffff; border-radius: 8px; border: 1px solid #bfd0c4;">
         <i class="bi bi-calendar-x text-muted" style="font-size: 2.5rem;"></i>
-        <h4 style="margin-top: 16px; color: #102238; font-weight: 700;">No Events Found</h4>
+        <h4 style="margin-top: 16px; color: #102238; font-weight: 700;">No events found.</h4>
         <p style="color: #596780; margin-bottom: 0;">Try changing your search term or selecting a different category.</p>
       </div>
     `;
@@ -331,23 +299,17 @@ function renderEvents() {
     else if (c.includes('sport')) catBadgeClass = 'badge-sports';
 
     const isRegistered = registeredEventIds.has(evt.id);
-    const isAlmostFull = evt.status === 'Almost Full' || (typeof evt.seatsLeft === 'number' && evt.seatsLeft <= 5);
+    const avail = getSeatAvailability(evt);
+    const isFull = !avail.isUnlimited && avail.seatsLeft <= 0;
 
     let seatsText = '';
     let seatsClass = '';
-    if (evt.seatsLeft === 'Unlimited') {
+    if (avail.isUnlimited) {
       seatsText = 'Open Event (Unlimited)';
       seatsClass = 'seats-unlimited';
-    } else if (typeof evt.seatsLeft === 'number') {
-      seatsText = `${evt.seatsLeft} / ${evt.maxParticipants || 200} Seats Available`;
-      if (evt.seatsLeft <= 5) {
-        seatsClass = 'seats-limited';
-      } else {
-        seatsClass = 'seats-available';
-      }
     } else {
-      seatsText = 'Registration Open';
-      seatsClass = 'seats-available';
+      seatsText = `${avail.seatsLeft} / ${avail.maxCap} Seats Available`;
+      seatsClass = avail.isAlmostFull ? 'seats-limited' : 'seats-available';
     }
 
     return `
@@ -355,7 +317,7 @@ function renderEvents() {
         <div class="event-media-box">
           <img src="${evt.image || 'assets/images/tech-symposium-lab.jpg'}" alt="${escapeHtml(evt.name)}">
           <span class="card-category-badge ${catBadgeClass}">${escapeHtml(evt.category || 'Event')}</span>
-          ${isAlmostFull ? '<span class="card-status-pill">Almost Full</span>' : ''}
+          ${avail.isAlmostFull ? `<span class="card-status-pill">${isFull ? 'Full' : 'Almost Full'}</span>` : ''}
         </div>
         <div class="event-card-body">
           <h3 class="event-title">${escapeHtml(evt.name)}</h3>
@@ -377,7 +339,7 @@ function renderEvents() {
             <a href="event-detail.html?id=${encodeURIComponent(evt.id)}" class="btn-details">Details</a>
             ${isRegistered
         ? '<span class="btn-registered-badge"><i class="bi bi-check2"></i> Registered</span>'
-        : `<button type="button" class="btn-register-card" onclick="handleCardRegister('${evt.id}')">Register</button>`
+        : `<button type="button" class="btn-register-card" onclick="handleCardRegister('${evt.id}')"${isFull ? ' disabled' : ''}>${isFull ? 'Full' : 'Register'}</button>`
       }
           </div>
         </div>
@@ -389,6 +351,12 @@ function renderEvents() {
 window.handleCardRegister = function (eventId) {
   const targetEvt = allEvents.find(e => e.id === eventId);
   if (!targetEvt) return;
+
+  const avail = getSeatAvailability(targetEvt);
+  if (!avail.isUnlimited && avail.seatsLeft <= 0) {
+    showFeedback(`Sorry, ${targetEvt.name} is already full.`, 'warning');
+    return;
+  }
 
   const regRaw = localStorage.getItem('campusfest_registrations');
   let regs = regRaw ? JSON.parse(regRaw) : [];

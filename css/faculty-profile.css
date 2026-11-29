@@ -1,4 +1,4 @@
-﻿
+
 /* Variables */
 :root {
   --primary-color: #00875a;
@@ -520,39 +520,6 @@ body.offcanvas-open .main-content {
 
 .main-content-inner {
   flex: 1;
-}
-
-/* Footer */
-.site-footer {
-  background-color: var(--sidebar-bg, #edf3ff);
-  border-top: 1px solid var(--border-color, #e2e8f0);
-  margin-top: auto;
-  width: 100%;
-}
-
-.footer-brand {
-  font-weight: 700;
-  font-size: 1.15rem;
-  color: #102238;
-}
-
-.footer-tagline {
-  color: #414f49;
-  font-size: 0.875rem;
-  margin-top: 4px;
-}
-
-.footer-nav a {
-  font-size: 0.85rem;
-  color: #414f49;
-  text-decoration: none;
-  font-weight: 500;
-  margin: 0 0.5rem;
-  transition: color 0.15s ease;
-}
-
-.footer-nav a:hover {
-  color: var(--primary-color, #006b4f);
 }
 
 @media (max-width: 991.98px) {
