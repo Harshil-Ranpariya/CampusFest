@@ -1,6 +1,6 @@
-// Automatically synchronize active navigation item based on current client-side page
+// Automatically synchronize active navigation item and responsive collapse behavior
 (function () {
-  function syncActiveNav() {
+  function initStudentHeader() {
     const path = (window.location.pathname || '').split('/').pop().toLowerCase() || 'student-dashboard.html';
     const routeToNavHref = {
       'student-dashboard.html': 'student-dashboard.html',
@@ -13,6 +13,7 @@
 
     const targetHref = routeToNavHref[path] || null;
     const navLinks = document.querySelectorAll('.site-header .header-nav-links .nav-link');
+    const collapseEl = document.getElementById('studentNavCollapse');
 
     navLinks.forEach((link) => {
       const href = (link.getAttribute('href') || '').split('/').pop().toLowerCase();
@@ -23,12 +24,19 @@
         link.classList.remove('active');
         link.removeAttribute('aria-current');
       }
+
+      link.addEventListener('click', () => {
+        if (collapseEl && collapseEl.classList.contains('show') && window.bootstrap && window.bootstrap.Collapse) {
+          const instance = window.bootstrap.Collapse.getInstance(collapseEl) || new window.bootstrap.Collapse(collapseEl, { toggle: false });
+          instance.hide();
+        }
+      });
     });
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', syncActiveNav);
+    document.addEventListener('DOMContentLoaded', initStudentHeader);
   } else {
-    syncActiveNav();
+    initStudentHeader();
   }
 })();

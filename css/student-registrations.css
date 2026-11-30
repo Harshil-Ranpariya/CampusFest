@@ -662,17 +662,28 @@ body {
 /* Responsive */
 @media (max-width: 991.98px) {
   .admin-layout-wrapper {
-    display: block;
+    display: block !important;
+    width: 100% !important;
+  }
+
+  .desktop-sidebar {
+    display: none !important;
+    width: 0 !important;
+    min-width: 0 !important;
   }
 
   .main-content {
     padding: 0;
-    width: 100%;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
   }
 
   .main-content-inner {
     padding: 24px 16px 36px 16px;
     width: 100%;
+    max-width: 100%;
+    margin-left: 0;
   }
 
   .stats-cards-row {
