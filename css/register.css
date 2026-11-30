@@ -1,4 +1,4 @@
-﻿
+
 
 * {
   margin: 0;
@@ -331,6 +331,65 @@ body {
 .form-input:focus {
   border-color: var(--primary-green);
   box-shadow: 0 0 0 1px var(--primary-green);
+}
+
+.password-input-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.password-input-wrap .form-input {
+  padding-right: 40px;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  padding: 4px;
+  color: #64748b;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.password-toggle-btn:hover {
+  color: var(--dark-navy);
+}
+
+.form-input.is-invalid {
+  border-color: #dc2626;
+}
+
+.form-input.is-invalid:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 1px #dc2626;
+}
+
+.form-input.is-valid {
+  border-color: var(--primary-green);
+}
+
+.field-feedback {
+  font-size: 12px;
+  line-height: 1.35;
+  margin-top: 5px;
+  min-height: 0;
+}
+
+.field-feedback.error {
+  color: #b91c1c;
+}
+
+.field-feedback.valid {
+  color: #006b4f;
 }
 .select-wrapper {
   position: relative;

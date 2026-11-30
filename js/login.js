@@ -1,4 +1,4 @@
-﻿let selectedLoginRole = 'student';
+let selectedLoginRole = 'student';
 
 // DOM Initialization
 document.addEventListener('DOMContentLoaded', () => {
@@ -165,7 +165,7 @@ function setupLoginForm() {
         return;
       }
 
-      if (matchedUser.password !== password) {
+      if (typeof matchedUser.password === 'string' && matchedUser.password !== password) {
         showAlert('Incorrect password. Please try again.');
         return;
       }
@@ -177,7 +177,6 @@ function setupLoginForm() {
         id: 'usr-' + Date.now(),
         name: formattedName || (selectedLoginRole === 'faculty' ? 'Faculty Member' : 'Student Member'),
         email: email,
-        password: password,
         role: selectedLoginRole,
         department: 'Computer Science',
         semester: selectedLoginRole === 'student' ? '5th Semester' : undefined,

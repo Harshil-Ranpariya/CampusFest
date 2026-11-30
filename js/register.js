@@ -1,8 +1,14 @@
-﻿let selectedRole = 'student';
+let selectedRole = 'student';
+
+const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$%^&*!_+\-]).{8,}$/;
+const PASSWORD_ERROR_MSG =
+  'Password must be at least 8 characters and include one uppercase letter, one lowercase letter, one number, and one special character.';
+const CONFIRM_MISMATCH_MSG = 'Passwords do not match. Please verify.';
 
 // DOM Initialization
 document.addEventListener('DOMContentLoaded', () => {
   setupRoleToggle();
+  setupPasswordControls();
   setupRegisterForm();
 });
 
@@ -58,6 +64,73 @@ function setupRoleToggle() {
   }
 }
 
+function setFieldFeedback(inputEl, feedbackEl, isValid, message) {
+  if (inputEl) {
+    inputEl.classList.toggle('is-invalid', !isValid && message !== '');
+    inputEl.classList.toggle('is-valid', isValid);
+  }
+  if (feedbackEl) {
+    feedbackEl.textContent = message || '';
+    feedbackEl.classList.remove('error', 'valid');
+    if (message) {
+      feedbackEl.classList.add(isValid ? 'valid' : 'error');
+    }
+  }
+}
+
+function validatePasswordInputs(showOnEmpty = false) {
+  const passwordInput = document.getElementById('regPassword');
+  const confirmInput = document.getElementById('confirmPassword');
+  const passwordFeedback = document.getElementById('passwordFeedback');
+  const confirmFeedback = document.getElementById('confirmPasswordFeedback');
+
+  const password = passwordInput ? passwordInput.value : '';
+  const confirmPassword = confirmInput ? confirmInput.value : '';
+
+  const isPasswordValid = PASSWORD_REGEX.test(password);
+
+  if (password.length > 0 || showOnEmpty) {
+    setFieldFeedback(passwordInput, passwordFeedback, isPasswordValid, isPasswordValid ? '' : PASSWORD_ERROR_MSG);
+  } else {
+    setFieldFeedback(passwordInput, passwordFeedback, false, '');
+  }
+
+  let matchValid = true;
+  if (confirmPassword.length > 0 || showOnEmpty) {
+    matchValid = password === confirmPassword && confirmPassword.length > 0;
+    const matchMsg = password !== confirmPassword ? CONFIRM_MISMATCH_MSG : '';
+    setFieldFeedback(confirmInput, confirmFeedback, matchValid, matchMsg);
+  } else {
+    setFieldFeedback(confirmInput, confirmFeedback, false, '');
+  }
+
+  return isPasswordValid && password === confirmPassword;
+}
+
+function setupPasswordControls() {
+  const passwordInput = document.getElementById('regPassword');
+  const confirmInput = document.getElementById('confirmPassword');
+
+  document.querySelectorAll('.password-toggle-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-target');
+      const targetInput = targetId ? document.getElementById(targetId) : null;
+      if (!targetInput) return;
+
+      const isPassword = targetInput.type === 'password';
+      targetInput.type = isPassword ? 'text' : 'password';
+      btn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+    });
+  });
+
+  if (passwordInput) {
+    passwordInput.addEventListener('input', () => validatePasswordInputs(false));
+  }
+  if (confirmInput) {
+    confirmInput.addEventListener('input', () => validatePasswordInputs(false));
+  }
+}
+
 function setupRegisterForm() {
   const form = document.getElementById('registerForm');
   if (!form) return;
@@ -83,6 +156,7 @@ function setupRegisterForm() {
     const confirmPassword = confirmPasswordInput ? confirmPasswordInput.value : '';
 
     if (!fullName || !idNumber || !email || !department || !semesterOrDesignation || !password || !confirmPassword) {
+      validatePasswordInputs(true);
       showAlert('Please fill in all required fields.');
       return;
     }
@@ -105,13 +179,15 @@ function setupRegisterForm() {
       return;
     }
 
-    if (password.length < 6) {
-      showAlert('Password must be at least 6 characters long.');
+    if (!PASSWORD_REGEX.test(password)) {
+      validatePasswordInputs(true);
+      showAlert(PASSWORD_ERROR_MSG);
       return;
     }
 
     if (password !== confirmPassword) {
-      showAlert('Passwords do not match. Please verify.');
+      validatePasswordInputs(true);
+      showAlert(CONFIRM_MISMATCH_MSG);
       return;
     }
 
@@ -128,7 +204,6 @@ function setupRegisterForm() {
       id: 'usr-' + Date.now(),
       name: fullName,
       email: email,
-      password: password,
       role: selectedRole,
       department: department,
       semester: selectedRole === 'student' ? semesterOrDesignation : undefined,
@@ -138,17 +213,10 @@ function setupRegisterForm() {
       registeredAt: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
     };
 
-    if (window.AuthValidator && typeof window.AuthValidator.safeRegisterUser === 'function') {
-      const res = window.AuthValidator.safeRegisterUser(newUser);
-      if (!res.success) {
-        showAlert(res.message);
-        return;
-      }
-    } else {
-      users.push(newUser);
-      localStorage.setItem('campusfest_users', JSON.stringify(users));
-      localStorage.setItem('campusfest_current_user', JSON.stringify(newUser));
-    }
+    users.push(newUser);
+    localStorage.setItem('campusfest_users', JSON.stringify(users));
+    sessionStorage.removeItem('campusfest_logged_out');
+    localStorage.setItem('campusfest_current_user', JSON.stringify(newUser));
 
     if (selectedRole === 'faculty') {
       window.location.href = 'faculty-dashboard.html';
