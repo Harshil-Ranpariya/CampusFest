@@ -468,7 +468,7 @@ function renderFeaturedEvents() {
 
     return `
       <div class="col-md-4">
-        <div class="event-card" onclick="window.location.href='event-detail.html?id=${encodeURIComponent(evt.id)}'">
+        <div class="event-card" onclick="window.location.href='login.html'">
           <div class="event-media">
             <img src="${evt.image || 'assets/images/tech-symposium.jpg'}" alt="${escapeHtml(evt.name)}">
             <span class="event-badge ${badgeClass}">${escapeHtml(badgeLabel)}</span>
