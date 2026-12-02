@@ -1,4 +1,4 @@
-﻿// DOM Initialization
+// DOM Initialization
 document.addEventListener('DOMContentLoaded', () => {
   initLocalStorageData();
   renderFeaturedEvents();
